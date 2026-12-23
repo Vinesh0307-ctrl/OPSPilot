@@ -5,7 +5,7 @@ class IncidentRepository:
          self.incident_db:dict[str,IncidentResponse]={}
 
     def create(self,incident)->IncidentResponse:
-        self.incident_db[incident["incident_id"]]=incident
+        self.incident_db[incident.incident_id]=incident
         return incident
         
     def get_by_id(self,incident_id:str)->IncidentResponse|None:
