@@ -4,6 +4,7 @@ from app.repositories.incident_repository import IncidentRepository
 from app.services.incident_services import IncidentService
 
 
+
 router =APIRouter(
     prefix="/incidents",
     tags=["incidents"]
