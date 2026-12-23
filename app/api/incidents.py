@@ -1,6 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from app.schema.incident import IncidentCreate, IncidentResponse
-from uuid import uuid4
+from app.repositories.incident_repository import IncidentRepository  
+from app.services.incident_services import IncidentService
+
 
 router =APIRouter(
     prefix="/incidents",
@@ -8,29 +10,21 @@ router =APIRouter(
 )
 
 #Temporary in-memory storage for incidents. will be replaced with a database in the future.
-incidents_db={}
+service=IncidentService(IncidentRepository())
 
 
 
 @router.post("",response_model=IncidentResponse,status_code=201)
 async def create_incident(incident:IncidentCreate):
-    incident_id=str(uuid4())
-    new_incident=IncidentResponse(
-        incident_id=incident_id,
-        **incident.model_dump()
-    )
-    incidents_db[incident_id]=new_incident
-    return new_incident
+    return service.create_incident(incident)
 
 @router.get("",response_model=list[IncidentResponse])
 async def retrieve_incidents():
-    return list(incidents_db.values())
+    return service.get_all_incidents()
 
 @router.get("/{incident_id}",response_model=IncidentResponse)
 async def retrieve_incident(incident_id:str):
-    if incident_id not in incidents_db:
-        raise HTTPException(status_code=404,detail="Incident not found")
-    incident=incidents_db[incident_id]
-    if not incident:
-        raise HTTPException(status_code=404,detail="Incident not found")
-    return incident 
+    incident=service.get_incident(incident_id)
+    if incident is None:
+        raise HTTPException(status_code=404, detail="Incident not found")
+    return incident

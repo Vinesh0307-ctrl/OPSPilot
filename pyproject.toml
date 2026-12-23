@@ -3,7 +3,7 @@ name = "opspilot"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi[standard]>=0.168.3",
+    "fastapi[standard,uvicorn]>=0.168.3",
     "pydantic>=2.14.4",
     "uvicorn[standard]>=0.58.0",
 ]
